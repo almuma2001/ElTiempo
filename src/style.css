@@ -1,0 +1,518 @@
+/* ============================================================================
+   ESTILOS PROPIOS DE ELTIEMPO (Tema claro tipo cielo azul + tarjetas blancas)
+   ============================================================================ */
+
+:root {
+  --fondo-pagina: linear-gradient(180deg, #dbeafe 0%, #eff6ff 38%, #f8fafc 100%);
+  --fondo-tarjeta: #ffffff;
+  --fondo-suave: #f1f5f9;
+  --borde-suave: #e2e8f0;
+
+  --texto-principal: #0f172a;
+  --texto-secundario: #475569;
+
+  --azul-cielo: #0284c7;
+  --azul-cielo-hover: #0369a1;
+  --azul-claro: #e0f2fe;
+  --rojo-error: #dc2626;
+  --rojo-suave: #fef2f2;
+  --dorado-favorita: #f59e0b;
+  --dorado-suave: #fef3c7;
+
+  --radio: 16px;
+  --sombra: 0 10px 25px rgba(15, 23, 42, 0.06);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+  background: var(--fondo-pagina);
+  color: var(--texto-principal);
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+button,
+input {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.contenedor {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3rem;
+}
+
+/* -------------------- CABECERA -------------------- */
+.cabecera {
+  background-color: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--borde-suave);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.cabecera-contenido {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0.9rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.marca-nombre span {
+  color: var(--azul-cielo);
+}
+
+.contador-guardadas {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background-color: var(--azul-claro);
+  color: var(--azul-cielo-hover);
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.contador-numero {
+  background-color: var(--azul-cielo);
+  color: #ffffff;
+  border-radius: 999px;
+  padding: 0.08rem 0.5rem;
+  font-size: 0.8rem;
+}
+
+/* -------------------- BUSCADOR -------------------- */
+.buscador-caja {
+  background-color: var(--fondo-tarjeta);
+  border: 1px solid var(--borde-suave);
+  border-radius: var(--radio);
+  padding: 1.5rem;
+  box-shadow: var(--sombra);
+  margin-bottom: 1.5rem;
+}
+
+.buscador-titulo {
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin-bottom: 0.3rem;
+}
+
+.buscador-subtitulo {
+  color: var(--texto-secundario);
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+}
+
+.buscador-formulario {
+  display: flex;
+  gap: 0.65rem;
+}
+
+.buscador-input {
+  flex: 1;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  border: 1px solid var(--borde-suave);
+  background-color: var(--fondo-suave);
+  color: var(--texto-principal);
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
+}
+
+.buscador-input:focus {
+  background-color: #ffffff;
+  border-color: var(--azul-cielo);
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.16);
+}
+
+.buscador-input.con-error {
+  border-color: var(--rojo-error);
+}
+
+.boton-buscar {
+  padding: 0.85rem 1.45rem;
+  border: none;
+  border-radius: 12px;
+  background-color: var(--azul-cielo);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.96rem;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.boton-buscar:hover {
+  background-color: var(--azul-cielo-hover);
+}
+
+.boton-buscar:active {
+  transform: scale(0.98);
+}
+
+.mensaje-validacion {
+  color: var(--rojo-error);
+  font-size: 0.88rem;
+  font-weight: 600;
+  margin-top: 0.55rem;
+}
+
+.ciudades-rapidas {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.rapidas-etiqueta {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--texto-secundario);
+}
+
+.chip-ciudad {
+  border: 1px solid var(--borde-suave);
+  background-color: var(--fondo-suave);
+  color: var(--texto-principal);
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.chip-ciudad:hover {
+  background-color: var(--azul-claro);
+  border-color: var(--azul-cielo);
+  color: var(--azul-cielo-hover);
+}
+
+/* -------------------- CIUDADES GUARDADAS -------------------- */
+.guardadas-caja {
+  background-color: var(--fondo-tarjeta);
+  border: 1px solid var(--borde-suave);
+  border-radius: var(--radio);
+  padding: 1.15rem 1.5rem;
+  box-shadow: var(--sombra);
+  margin-bottom: 1.5rem;
+}
+
+.guardadas-titulo {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+.guardadas-estrella {
+  color: var(--azul-cielo);
+  margin-right: 0.2rem;
+}
+
+.guardadas-vacio {
+  color: var(--texto-secundario);
+  font-size: 0.9rem;
+}
+
+.guardadas-lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.guardada-item {
+  display: inline-flex;
+  align-items: center;
+  background-color: var(--fondo-suave);
+  border: 1px solid var(--borde-suave);
+  border-radius: 999px;
+  overflow: hidden;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.guardada-item.activa {
+  background-color: var(--azul-claro);
+  border-color: var(--azul-cielo);
+}
+
+.guardada-nombre {
+  border: none;
+  background: transparent;
+  padding: 0.42rem 0.75rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--texto-principal);
+}
+
+.guardada-borrar {
+  border: none;
+  background: transparent;
+  padding: 0.42rem 0.65rem 0.42rem 0.2rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--texto-secundario);
+}
+
+.guardada-borrar:hover {
+  color: var(--rojo-error);
+}
+
+/* -------------------- TIEMPO ACTUAL -------------------- */
+.actual-tarjeta {
+  background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 100%);
+  color: #ffffff;
+  border-radius: 20px;
+  padding: 1.75rem;
+  box-shadow: 0 14px 30px rgba(2, 132, 199, 0.22);
+  margin-bottom: 1.75rem;
+}
+
+.actual-cabecera {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.25rem;
+}
+
+.actual-ciudad {
+  font-size: 1.85rem;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.actual-lugar {
+  opacity: 0.9;
+  font-size: 0.95rem;
+  margin-top: 0.2rem;
+}
+
+.boton-guardar {
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  background-color: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  transition: background-color 0.2s;
+}
+
+.boton-guardar:hover {
+  background-color: rgba(255, 255, 255, 0.26);
+}
+
+.boton-guardar.guardada {
+  background-color: var(--dorado-suave);
+  border-color: var(--dorado-favorita);
+  color: #92400e;
+}
+
+.actual-principal {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.actual-temperatura-bloque {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.actual-icono {
+  font-size: 3.6rem;
+  line-height: 1;
+}
+
+.actual-grados {
+  font-size: 3.4rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.actual-estado {
+  font-size: 1.05rem;
+  font-weight: 600;
+  opacity: 0.95;
+  margin-top: 0.25rem;
+}
+
+.actual-detalles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(95px, 1fr));
+  gap: 0.75rem;
+}
+
+.detalle-dato {
+  background-color: rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  padding: 0.75rem 0.9rem;
+  text-align: center;
+}
+
+.detalle-etiqueta {
+  display: block;
+  font-size: 0.78rem;
+  opacity: 0.88;
+}
+
+.detalle-valor {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+/* -------------------- PREVISIÓN 7 DÍAS -------------------- */
+.prevision-titulo {
+  font-size: 1.25rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+}
+
+.prevision-rejilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+  gap: 0.9rem;
+}
+
+.tarjeta-dia {
+  background-color: var(--fondo-tarjeta);
+  border: 1px solid var(--borde-suave);
+  border-radius: var(--radio);
+  padding: 1.1rem 0.85rem;
+  text-align: center;
+  box-shadow: var(--sombra);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.tarjeta-dia:hover {
+  transform: translateY(-3px);
+  border-color: #7dd3fc;
+}
+
+.dia-nombre {
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-transform: capitalize;
+}
+
+.dia-icono {
+  font-size: 2.1rem;
+  margin: 0.2rem 0;
+}
+
+.dia-descripcion {
+  color: var(--texto-secundario);
+  font-size: 0.8rem;
+  min-height: 2.4em;
+  display: flex;
+  align-items: center;
+}
+
+.dia-temperaturas {
+  display: flex;
+  gap: 0.6rem;
+  font-size: 0.95rem;
+  margin-top: 0.15rem;
+}
+
+.temp-max {
+  font-weight: 800;
+  color: var(--texto-principal);
+}
+
+.temp-min {
+  font-weight: 600;
+  color: var(--texto-secundario);
+}
+
+.dia-lluvia {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--azul-cielo);
+  background-color: var(--azul-claro);
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+}
+
+/* -------------------- MENSAJES DE ESTADO -------------------- */
+.estado-caja {
+  background-color: var(--fondo-tarjeta);
+  border: 1px solid var(--borde-suave);
+  border-radius: var(--radio);
+  padding: 2.25rem 1.5rem;
+  text-align: center;
+  box-shadow: var(--sombra);
+}
+
+.estado-caja.error {
+  border-color: #fecaca;
+  background-color: var(--rojo-suave);
+}
+
+.estado-caja h2 {
+  font-size: 1.15rem;
+  margin-bottom: 0.4rem;
+}
+
+.estado-caja p {
+  color: var(--texto-secundario);
+}
+
+/* -------------------- PIE DE PÁGINA -------------------- */
+.pie {
+  text-align: center;
+  color: var(--texto-secundario);
+  font-size: 0.85rem;
+  padding: 1.5rem 1rem 2rem;
+}
+
+/* -------------------- DISEÑO ADAPTADO A MÓVIL -------------------- */
+@media (max-width: 680px) {
+  .buscador-formulario {
+    flex-direction: column;
+  }
+
+  .actual-principal {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .actual-detalles {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .prevision-rejilla {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
