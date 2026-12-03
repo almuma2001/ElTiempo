@@ -1,0 +1,12 @@
+# Dependencias de Node (nunca se suben a GitHub)
+node_modules/
+
+# Carpeta de compilación final
+dist/
+dist-ssr/
+
+# Archivos de sistema y editores
+.DS_Store
+*.local
+.vscode/*
+!.vscode/extensions.json
