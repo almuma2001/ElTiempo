@@ -2,6 +2,12 @@
 
 Proyecto desarrollado para la asignatura **Desarrollo Web en Entorno Cliente (2.º DAW)** dentro de la práctica *"Una web, tres frameworks"*.
 
+## 🌐 Web publicada
+
+**https://el-tiempo-chi.vercel.app**
+
+Desplegada en Vercel: se actualiza automáticamente con cada `git push` a `main`.
+
 ## Autores
 - **Álvaro Muñoz Martínez**
 - **Juan Diego Borrego Ramos**
